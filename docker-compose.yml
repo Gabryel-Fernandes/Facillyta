@@ -1,0 +1,11 @@
+services:
+  banco:
+    image: postgres:16-alpine
+    ports: ["5432:5432"]
+    environment:
+      POSTGRES_USER: facillyta
+      POSTGRES_PASSWORD: facillyta
+      POSTGRES_DB: facillyta
+    volumes: ["dados:/var/lib/postgresql/data"]
+volumes:
+  dados:

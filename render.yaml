@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: facillyta-back
+    runtime: python
+    plan: free
+    rootDir: back
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/saude
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SEGREDO
+        generateValue: true
+      - key: COOKIE_SEGURO
+        value: "true"
