@@ -92,3 +92,5 @@ npm test
 
 Altere `back/app/modelos.py` e rode `alembic revision --autogenerate -m "o que mudou"`. Confira o arquivo criado em
 `back/migracoes/versions` e dê push: o Render aplica quando subir.
+
+## Autor: Gabryel Alvarenga Fernandes
